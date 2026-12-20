@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theodore Omeche portfolio</title>
+<meta name="claude:search" content="A personal research portfolio website for an AI researcher working on embodied AI, robot perception, trustworthy machine learning and LLM safety. Visitors browse filterable project cards with headline results and code links, papers, experience and honours. It looks like an architect's monograph, with a large line drawing of a robot arm inspecting occluded objects, black and white with concrete grey planes and one yellow accent. Also called a personal website, academic homepage or project showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededeb);--soft:light-dark(#55554f,#a9a9a3);
+  --plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#ececea,#232322);--line:light-dark(#111111,#ededeb);
+  --acc:#ffe600;--accInk:#111111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em;margin-bottom:8px}
+h3{font-size:19px;font-weight:600;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--soft);max-width:62ch;margin-bottom:28px}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--plane)}
+header.top .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
+header.top b{font-weight:600}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;font-size:15px}
+nav.scroll a{text-decoration:none;color:var(--soft);padding:10px 0}
+nav.scroll a:hover{color:var(--ink)}
+
+/* hero */
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.role{font-size:clamp(18px,2vw,21px);margin:14px 0 18px;max-width:40ch}
+.hero p.intro{color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:15px}
+.btn.main{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.btn:hover{background:var(--plane)}
+.btn.main:hover{background:var(--acc);filter:brightness(.95)}
+.art{background:var(--plane);aspect-ratio:1/0.82;width:100%}
+.art svg{display:block;width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--line);margin-top:clamp(28px,4vw,48px)}
+.facts div{padding:16px 16px 4px 0}
+.facts b{display:block;font-size:clamp(26px,3vw,34px);font-weight:500;line-height:1.1}
+.facts span{font-size:14px;color:var(--soft)}
+
+/* directions */
+.dirs{background:var(--plane2)}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:20px}
+.dgrid h3{margin-bottom:8px}
+.dgrid p{color:var(--soft);font-size:16px}
+.dgrid .n{font-size:14px;margin-top:10px}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{border-top:1.5px solid var(--line);padding-top:14px;display:flex;flex-direction:column}
+.card .tag{font-size:14px;color:var(--soft);margin-bottom:6px}
+.card h3{margin-bottom:12px}
+.big{background:var(--plane);padding:14px 16px;margin-bottom:12px}
+.big b{display:block;font-size:clamp(24px,2.6vw,30px);font-weight:500;line-height:1.1}
+.big span{font-size:14px;color:var(--soft)}
+.card p{font-size:15.5px;color:var(--soft)}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;padding-top:6px}
+.card .foot a{font-weight:600}
+.card .status{color:var(--soft)}
+.count{font-size:14px;color:var(--soft);margin-bottom:10px}
+
+/* papers */
+.papers{background:var(--plane2)}
+.plist{list-style:none;margin:16px 0 0;padding:0}
+.plist li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--plane)}
+.plist .v{font-weight:600;font-size:15px}
+.plist .v small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.plist .t{font-size:17px}
+.plist .a{color:var(--soft);font-size:15px}
+.plist .a a{color:var(--ink);font-weight:600}
+.me{font-weight:600;color:var(--ink)}
+.state{display:inline-block;font-size:13px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.state.pub{background:var(--acc);color:var(--accInk)}
+.state.rev{border:1px solid var(--soft);color:var(--soft)}
+
+/* timeline */
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.tl{list-style:none;margin:16px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--plane)}
+.tl .d{color:var(--soft);font-size:14px;padding-top:2px}
+.tl .r{font-weight:600}
+.tl .o{color:var(--soft);font-size:15px}
+.tl p{font-size:15px;margin:4px 0 0}
+.hon{list-style:none;margin:16px 0 0;padding:0}
+.hon li{padding:12px 0;border-top:1px solid var(--plane)}
+.hon b{font-weight:600;display:block}
+.hon span{color:var(--soft);font-size:15px}
+.skills{margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:14px;padding:4px 10px;background:var(--plane)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.contact p{color:inherit;opacity:.8}
+.contact a.btn{border-color:var(--bg);color:var(--bg)}
+.contact a.btn.main{color:var(--accInk);border-color:var(--acc)}
+.contact a.btn:hover{background:transparent;opacity:.85}
+footer{font-size:14px;color:var(--soft);text-align:center;padding:20px 16px}
+
+@media(max-width:900px){
+  .hero .grid,.two{grid-template-columns:minmax(0,1fr)}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact .wrap{grid-template-columns:minmax(0,1fr)}
+  header.top b{display:none}
+}
+@media(max-width:600px){
+  .plist li,.tl li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <b>Theodore T. Omeche</b>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#papers">Papers</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <h1>Theodore Tochukwu Omeche</h1>
+      <p class="role">Researcher in embodied AI, trustworthy machine learning and AI evaluation</p>
+      <p class="intro">I study when an AI system can be trusted once it leaves the benchmark, in robots that see the world only partly, in industrial monitors that degrade with the machines they watch, and in language models used across African languages. I am a Google DeepMind Scholar on the AI for Science MSc at AIMS South Africa, trained as a mechatronics engineer.</p>
+      <div class="links">
+        <a class="btn main" href="#projects">See the projects</a>
+        <a class="btn" href="https://github.com/Omeche">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/theodore-omeche">LinkedIn</a>
+      </div>
+    </div>
+    <div class="art" aria-label="Drawing of a robot arm with a camera taking two views of a partly hidden mug behind a box, beside a bearing test rig and its vibration signal">
+      <svg viewBox="0 0 600 492" role="img">
+        <title>Robot arm inspecting a partly occluded object from two viewpoints</title>
+        <!-- floor and back plane -->
+        <rect x="0" y="0" width="600" height="492" fill="var(--plane)"/>
+        <rect x="0" y="372" width="600" height="120" fill="var(--plane2)"/>
+        <line x1="0" y1="372" x2="600" y2="372" stroke="var(--line)" stroke-width="1.5"/>
+        <!-- view frustums -->
+        <path d="M286 132 L404 300 L470 264 Z" fill="var(--acc)" opacity=".55"/>
+        <path d="M286 132 L404 300 M286 132 L470 264" stroke="var(--line)" stroke-width="1.2" fill="none"/>
+        <path d="M150 210 L392 300 L404 352 Z" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="5 5"/>
+        <!-- table -->
+        <rect x="360" y="352" width="200" height="14" fill="var(--line)"/>
+        <rect x="372" y="366" width="10" height="60" fill="var(--line)"/>
+        <rect x="538" y="366" width="10" height="60" fill="var(--line)"/>
+        <ellipse cx="460" cy="430" rx="104" ry="8" fill="var(--line)" opacity=".12"/>
+        <!-- mug behind box -->
+        <rect x="420" y="282" width="62" height="70" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M482 298 q26 4 0 36" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <ellipse cx="451" cy="282" rx="31" ry="7" fill="var(--plane2)" stroke="var(--line)" stroke-width="2"/>
+        <!-- occluding box -->
+        <path d="M384 300 L444 300 L444 352 L384 352 Z" fill="var(--plane)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M384 300 L398 288 L458 288 L444 300 Z" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M444 300 L458 288 L458 340 L444 352 Z" fill="var(--line)" opacity=".18" stroke="var(--line)" stroke-width="2"/>
+        <!-- arm base -->
+        <ellipse cx="150" cy="430" rx="70" ry="10" fill="var(--line)" opacity=".15"/>
+        <rect x="104" y="392" width="92" height="36" rx="4" fill="var(--line)"/>
+        <rect x="126" y="372" width="48" height="24" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+        <!-- lower link -->
+        <path d="M140 380 L196 250 L222 262 L166 392 Z" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M196 250 L222 262 L170 386" fill="none" stroke="var(--line)" stroke-width="2" opacity=".35"/>
+        <circle cx="150" cy="384" r="14" fill="var(--plane)" stroke="var(--line)" stroke-width="2"/>
+        <circle cx="150" cy="384" r="4" fill="var(--line)"/>
+        <!-- upper link -->
+        <path d="M204 246 L270 146 L292 162 L226 262 Z" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+        <circle cx="212" cy="254" r="16" fill="var(--plane)" stroke="var(--line)" stroke-width="2"/>
+        <circle cx="212" cy="254" r="5" fill="var(--line)"/>
+        <!-- wrist and camera -->
+        <circle cx="280" cy="152" r="12" fill="var(--plane)" stroke="var(--line)" stroke-width="2"/>
+        <rect x="268" y="114" width="40" height="28" rx="4" transform="rotate(35 288 128)" fill="var(--line)"/>
+        <circle cx="300" cy="140" r="7" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>
+        <!-- ghost first pose -->
+        <rect x="130" y="196" width="34" height="24" rx="4" transform="rotate(20 147 208)" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <!-- labels -->
+        <g font-family="Hanken Grotesk, sans-serif" font-size="15" fill="var(--ink)">
+          <text x="92" y="186">first view</text>
+          <text x="316" y="112">new viewpoint</text>
+          <text x="476" y="250">hidden object</text>
+          <path d="M486 254 L466 278" stroke="var(--line)" stroke-width="1.2"/>
+        </g>
+        <!-- vibration signal strip -->
+        <g transform="translate(24 24)">
+          <rect width="210" height="92" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+          <polyline fill="none" stroke="var(--line)" stroke-width="1.5"
+            points="10,52 18,48 26,56 34,46 42,58 50,44 58,54 66,50 74,56 82,40 90,64 98,36 106,66 114,32 122,70 130,28 138,72 146,22 154,78 162,18 170,80 178,26 186,74 194,50 200,52"/>
+          <rect x="140" y="8" width="62" height="76" fill="var(--acc)" opacity=".45"/>
+          <text x="10" y="22" font-family="Hanken Grotesk, sans-serif" font-size="13" fill="var(--ink)">bearing vibration</text>
+          <text x="144" y="104" font-family="Hanken Grotesk, sans-serif" font-size="13" fill="var(--ink)">trust drops</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>2</b><span>publications, journal and conference</span></div>
+      <div><b>4</b><span>papers under review in 2027</span></div>
+      <div><b>10</b><span>projects with results, 7 with public code</span></div>
+      <div><b>4.93</b><span>CGPA out of 5, first class mechatronics</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dirs" id="research">
+  <div class="wrap">
+    <h2>Three questions I work on</h2>
+    <p class="lede">Each one asks whether a model's output still deserves trust after deployment.</p>
+    <div class="dgrid">
+      <div>
+        <h3>Embodied AI and robot perception</h3>
+        <p>How a robot should combine its senses and decide where to look, and when to look again, the way people do when part of a scene is hidden. Industrial monitoring is where I test it.</p>
+        <p class="n"><a href="#projects" data-jump="embodied">Related projects</a></p>
+      </div>
+      <div>
+        <h3>Trustworthy and reliable machine learning</h3>
+        <p>Uncertainty, calibration and label-free signals that a model is failing, plus honest evaluation that finds where reported accuracy came from.</p>
+        <p class="n"><a href="#projects" data-jump="trust">Related projects</a></p>
+      </div>
+      <div>
+        <h3>Multilingual and cultural LLM safety</h3>
+        <p>Whether language models stay safe and culturally aware in African languages, measured with benchmarks built by native speakers and community members.</p>
+        <p class="n"><a href="#projects" data-jump="llm">Related projects</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lede">Each card leads with the result. Code is public wherever it could be released.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button id="f-embodied" data-f="embodied" aria-pressed="false">Embodied AI and perception</button>
+      <button id="f-trust" data-f="trust" aria-pressed="false">Trustworthy and industrial ML</button>
+      <button id="f-llm" data-f="llm" aria-pressed="false">LLM safety and multilingual</button>
+      <button id="f-sys" data-f="sys" aria-pressed="false">ML systems</button>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="pgrid" id="list"></div>
+  </div>
+</section>
+
+<section class="band papers" id="papers">
+  <div class="wrap">
+    <h2>Papers</h2>
+    <p class="lede">Two published, four under review.</p>
+    <ul class="plist" id="plist"></ul>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap two">
+    <div>
+      <h2>Experience and education</h2>
+      <ul class="tl" id="tl"></ul>
+    </div>
+    <div>
+      <h2>Honours</h2>
+      <ul class="hon">
+        <li><b>Google DeepMind Scholarship</b><span>AI for Science MSc, AIMS South Africa, 2026, fully funded</span></li>
+        <li><b>Departmental scholarship, MSE in Robotics</b><span>Johns Hopkins University, 2026</span></li>
+        <li><b>NSE Best Academic Excellence Award</b><span>Nigerian Society of Engineers, 2025</span></li>
+        <li><b>Best Graduating Student</b><span>Department of Mechatronics Engineering, Bells University of Technology, 2025</span></li>
+        <li><b>President, Zero Tolerance Club</b><span>Bells University of Technology, 2024 to 2025</span></li>
+        <li><span><a href="https://drive.google.com/file/d/1-h3UvGd7crjz1mhMT0ov0mmU1UhXk_do/view?usp=sharing">All awards and certificates</a></span></li>
+      </ul>
+      <div class="skills">
+        <h3>Tools I use</h3>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Open to PhD positions and research engineering roles in embodied AI, robot perception and trustworthy ML.</p>
+      <p>theodore@aims.ac.za</p>
+    </div>
+    <div class="links">
+      <a class="btn main" href="mailto:theodore@aims.ac.za">Email me</a>
+      <a class="btn" href="https://github.com/Omeche">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/theodore-omeche">LinkedIn</a>
+    </div>
+  </div>
+</section>
+<footer>Theodore Tochukwu Omeche · Cape Town, South Africa</footer>
+
+<script>
+{
+const GH='https://github.com/Omeche/';
+const P=[
+ {f:'embodied',tag:'Embodied AI · Nov 2026',t:'Active visual perception under occlusion',
+  big:'23 vs 12',bs:'of 40 recognition errors corrected by a new viewpoint vs a repeat view (p = 0.019)',
+  d:'A frozen DINOv2 recogniser on real YCB-Video scenes (94.5% with whole scenes held out). Each error is matched to a repeat view and a new-pose view at similar visibility, which separates the value of moving the camera from simply seeing more of the object.',
+  repo:'Uncertainty_and_active_vision',st:'AIMS, with Fernanda De La Torre (MIT)'},
+ {f:'embodied',tag:'Robotics and edge AI · 2024 to 2025',t:'Inspection rover with a 6-DOF robotic arm',
+  big:'Edge inference',bs:'on a Raspberry Pi Zero 2 W, from sensors to live dashboard',
+  d:'A mobile rover whose arm carries temperature, vibration and acoustic sensors to monitor machines in place. I built the full stack, Arduino acquisition, on-device models, a Flask API and a web dashboard.',
+  st:'BEng thesis · accepted at ASCIC 2026'},
+ {f:'trust',tag:'Trustworthy ML · 2025 to 2026',t:'Tracking trust degradation in predictive maintenance',
+  big:'1.5 h early',bs:'warning of a failed sensor while the model\u2019s accuracy still looked fine',
+  d:'Label-free metrics of prediction instability, confidence drift and cross-sensor disagreement, combined into a Trust Degradation Index and tested on 13 run-to-failure bearings. Sensor disagreement rose from 0.20 to 0.31 over life (p = 0.010).',
+  repo:'trust-degradation-pdm',st:'Sole author · under review, IEEE INDIN 2027'},
+ {f:'trust',tag:'Evaluation · 2025 to 2026',t:'What inflates lightweight predictive-maintenance results?',
+  big:'0.936 \u2192 100%',bs:'reported balanced accuracy vs false alarms on an unseen operating load',
+  d:'An audit of vibration, acoustic and process-data fault detectors under a leakage-free protocol. It found a byte-identical duplicate recording and sampling-rate confounds in a standard benchmark.',
+  repo:'pdm-evaluation-audit',st:'Sole author · under review, ICARA 2027'},
+ {f:'llm',tag:'LLM safety · 2026',t:'In Igbo, understanding is not safety for LLMs',
+  big:'66% vs 6%',bs:'harmful answers to harmful Igbo requests, fine-tuned model vs its base',
+  d:'IgboSafe-CS, 300 matched prompts in English, Igbo and code-switching, checked by fluent speakers. The base model only looked safe because it did not understand Igbo, which refusal rates alone hide. The LLM judge was validated against a fluent speaker.',
+  st:'First author, with S. H. Muhammad · under review, AfricaNLP 2027'},
+ {f:'llm',tag:'Cultural safety · 2026',t:'AfriTabooBench',
+  big:'31.7% or more',bs:'failure rate in implicit scenarios, even for the best of five models',
+  d:'A benchmark built from 230 taboo records reported by community members in 13 countries and 7,784 ratings from 130 raters, showing that country explains only 13.1% of the variance in taboo votes.',
+  st:'Co-author · under review, AfricaNLP 2027'},
+ {f:'llm',tag:'Multimodal QA · Dec 2026',t:'Swahili visual question answering from speech and text',
+  big:'0.856 / 0.852',bs:'BERTScore-F1 on written and spoken questions, against 0.485 for the baseline',
+  d:'Whisper transcription, SigLIP and n-gram retrieval of worked examples, and Gemma 4 with open weights only and no fine-tuning. Removing the image drops the score to 0.727.',
+  repo:'SemEval_MMCultureQA_2027',st:'SemEval 2027 MMCultureQA shared task'},
+ {f:'sys',tag:'Edge ML · Nov to Dec 2026',t:'Qubit-state readout in 35 ns on an FPGA',
+  big:'70% fewer LUTs',bs:'at the baseline\u2019s fidelity of 0.961, with no DSPs',
+  d:'Quantized neural networks trained with Brevitas and synthesized with hls4ml within a 50 ns budget. Two design rounds over three seeds with paired McNemar tests, and a fitted cost model that predicted hardware use within 4%.',
+  repo:'qubit_readout_fpga',st:'Team lead of four · AIMS, with Sagar Addepalli (Stanford, CERN)'},
+ {f:'sys',tag:'ML at scale · Oct 2026',t:'Recommender system on 32M ratings',
+  big:'RMSE 0.776',bs:'on all of MovieLens 32M, written from scratch',
+  d:'Alternating least squares with biases and a genre prior, derived by hand and scaled with sparse matrices and Numba.',
+  repo:'Recommender_System',st:'AIMS, with Ulrich Paquet (Google DeepMind)'},
+ {f:'sys',tag:'Deployed app · 2025',t:'Food-ordering chatbot',
+  big:'Live web app',bs:'Dialogflow, Flask and MySQL, deployed on Railway',
+  d:'A conversational ordering assistant with persistent carts and order tracking, built and deployed end to end.',
+  repo:'Food_Ordering_Chatbot',st:'Personal project'}
+];
+const PAP=[
+ {v:'Frontiers in Mechanical Engineering',y:'2026',s:'pub',t:'Artificial intelligence and robotics in predictive maintenance: A comprehensive review',
+  a:'J. Azeta, <span class="me">T. T. Omeche</span>, I. Daniyan, J. O. Abiola, L. Daniyan, H. S. Phuluwa, R. Muvunzi',l:['doi.org/10.3389/fmech.2025.1722114','https://doi.org/10.3389/fmech.2025.1722114']},
+ {v:'ASCIC',y:'2026',s:'pub',t:'A full-stack predictive maintenance dashboard with edge-based multi-sensor inference',
+  a:'J. Azeta, <span class="me">T. T. Omeche</span>, J. O. Abiola, et al. Accepted, presented in La\u00e2youne, Morocco'},
+ {v:'IEEE INDIN',y:'2027',s:'rev',t:'Tracking trust degradation in multimodal predictive maintenance: A run-to-failure study',
+  a:'<span class="me">T. T. Omeche</span>',l:['Code','https://github.com/Omeche/trust-degradation-pdm']},
+ {v:'ICARA',y:'2027',s:'rev',t:'What inflates lightweight predictive-maintenance results? An evaluation audit across vibration, acoustic, and process data',
+  a:'<span class="me">T. T. Omeche</span>',l:['Code','https://github.com/Omeche/pdm-evaluation-audit']},
+ {v:'AfricaNLP',y:'2027',s:'rev',t:'In Igbo, understanding is not safety for LLMs',
+  a:'<span class="me">T. T. Omeche</span>, S. H. Muhammad'},
+ {v:'AfricaNLP',y:'2027',s:'rev',t:'AfriTabooBench: Cultural safety beyond knowledge in large language models',
+  a:'K. Makinde, S. Oyinlola, <span class="me">T. T. Omeche</span>, A. O. Ibrahim, S. H. Muhammad'}
+];
+const TL=[
+ {d:'2026 to now',r:'MSc in Mathematical Sciences, AI for Science',o:'Stellenbosch University and AIMS South Africa, Cape Town',p:'Google DeepMind Scholar. Visual perception, edge ML, ML at scale, language and multimodal models.'},
+ {d:'2025 to 2026',r:'Coordinator, Founding AI/ML Engineering Team',o:'AfriDam AI, Lagos, part-time',p:'Computer vision for skin-condition diagnosis on darker skin tones, where ImageNet-pretrained models lost over 20% accuracy.'},
+ {d:'2025 to 2026',r:'AI Engineer Intern',o:'Xenara Inc., Ontario, Canada',p:'Retrieval-augmented generation pipelines for multi-agent systems.'},
+ {d:'2024 to 2025',r:'AI Engineer',o:'Reveats Logistics, Lagos',p:'Hybrid recommender and real-time order prediction, served with FastAPI on AWS.'},
+ {d:'2024 to 2025',r:'Undergraduate Researcher, Robotics and Edge AI',o:'BellsTech Centre for Artificial Intelligence',p:'Built the inspection rover and its edge pipeline.'},
+ {d:'2024',r:'Field Operations Engineer, intern',o:'Iris Smart Technologies, Abuja',p:'Maintained the printers used to produce Nigerian e-passports.'},
+ {d:'2023 to 2024',r:'Field Engineer',o:'Automated Process Limited',p:'Service, installation and repair across all eight Nigerian Bottling Company plants, with 800+ instrument calibrations.'},
+ {d:'2020 to 2025',r:'BEng in Mechatronics Engineering, First Class',o:'Bells University of Technology, Ota',p:'CGPA 4.93 out of 5, best graduating student.'}
+];
+const SK=['Python','PyTorch','scikit-learn','Hugging Face','DINOv2','SigLIP','Whisper','Gemma and Llama','RAG','Brevitas','hls4ml','Raspberry Pi','Arduino','FastAPI','Flask','AWS','C/C++','SQL','Calibration','Leakage-free evaluation','Paired statistical tests','LLM-judge validation'];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const names={embodied:'Embodied AI and perception',trust:'Trustworthy and industrial ML',llm:'LLM safety and multilingual',sys:'ML systems'};
+const list=document.getElementById('list'),count=document.getElementById('count');
+let cur='all';
+try{const s=localStorage.getItem('pf-filter');if(s&&(s==='all'||names[s]))cur=s}catch(e){}
+function draw(){
+  const rows=P.filter(p=>cur==='all'||p.f===cur);
+  list.innerHTML=rows.map(p=>`<article class="card">
+    <div class="tag">${esc(p.tag)}</div><h3>${esc(p.t)}</h3>
+    <div class="big"><b>${esc(p.big)}</b><span>${esc(p.bs)}</span></div>
+    <p>${esc(p.d)}</p>
+    <div class="foot">${p.repo?`<a href="${GH+esc(p.repo)}">Code on GitHub</a>`:''}<span class="status">${esc(p.st)}</span></div>
+  </article>`).join('');
+  count.textContent=cur==='all'?`${rows.length} projects`:`${rows.length} of ${P.length} projects in ${names[cur]}`;
+  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===cur)));
+}
+function setF(f){cur=f;try{localStorage.setItem('pf-filter',f)}catch(e){}draw()}
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>setF(b.dataset.f)));
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>setF(a.dataset.jump)));
+draw();
+
+document.getElementById('plist').innerHTML=PAP.map(p=>`<li>
+  <div class="v">${esc(p.v)}<small>${esc(p.y)}</small></div>
+  <div><div class="t">${esc(p.t)}<span class="state ${p.s}">${p.s==='pub'?'Published':'Under review'}</span></div>
+  <div class="a">${p.a}${p.l?` · <a href="${esc(p.l[1])}">${esc(p.l[0])}</a>`:''}</div></div></li>`).join('');
+
+document.getElementById('tl').innerHTML=TL.map(x=>`<li><div class="d">${esc(x.d)}</div>
+  <div><div class="r">${esc(x.r)}</div><div class="o">${esc(x.o)}</div><p>${esc(x.p)}</p></div></li>`).join('');
+
+document.getElementById('chips').innerHTML=SK.map(s=>`<span>${esc(s)}</span>`).join('');
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',P.map(p=>({Theme:names[p.f],Project:p.t,Result:p.big+' '+p.bs,Summary:p.d,Status:p.st,Code:p.repo?GH+p.repo:''}))));
+}
+</script>
+</body>
+</html>
